@@ -96,6 +96,9 @@ const setMeta = (menu) => {
     title: menu.menuName,
     icon: menu.icon,
     noCache: menu.isCache === '1',
+    hideInMenu: menu.visible === '1',
+    hideInTab: menu.visible === '1',
+    hideInBreadcrumb: menu.visible === '1',
   };
 
   if (isURL(menu.link)) {

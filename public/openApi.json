@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/login": {
+    "/api/auth/login": {
       "post": {
         "operationId": "MainController_login",
         "summary": "用户登录",
@@ -31,7 +31,7 @@
         ]
       }
     },
-    "/logout": {
+    "/api/auth/logout": {
       "post": {
         "operationId": "MainController_logout",
         "summary": "退出登录",
@@ -61,7 +61,37 @@
         ]
       }
     },
-    "/register": {
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "MainController_refreshToken",
+        "summary": "刷新 token",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "根目录"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/api/auth/register": {
       "post": {
         "operationId": "MainController_register",
         "summary": "用户注册",
@@ -91,7 +121,7 @@
         ]
       }
     },
-    "/registerUser": {
+    "/api/auth/registerUser": {
       "get": {
         "operationId": "MainController_registerUser",
         "summary": "账号自助-是否开启用户注册功能",
@@ -111,7 +141,7 @@
         ]
       }
     },
-    "/captchaImage": {
+    "/api/auth/captchaImage": {
       "get": {
         "operationId": "MainController_captchaImage",
         "summary": "获取验证图片",
@@ -131,7 +161,7 @@
         ]
       }
     },
-    "/getInfo": {
+    "/api/auth/getInfo": {
       "get": {
         "operationId": "MainController_getInfo",
         "summary": "用户信息",
@@ -151,7 +181,7 @@
         ]
       }
     },
-    "/getRouters": {
+    "/api/auth/getRouters": {
       "get": {
         "operationId": "MainController_getRouters",
         "summary": "路由信息",
@@ -171,7 +201,7 @@
         ]
       }
     },
-    "/common/upload": {
+    "/api/common/upload": {
       "post": {
         "operationId": "UploadController_singleFileUpload",
         "summary": "文件上传",
@@ -201,7 +231,7 @@
         ]
       }
     },
-    "/common/upload/chunk/uploadId": {
+    "/api/common/upload/chunk/uploadId": {
       "get": {
         "operationId": "UploadController_getChunkUploadId",
         "summary": "获取切片上传任务Id",
@@ -231,7 +261,7 @@
         ]
       }
     },
-    "/common/upload/chunk": {
+    "/api/common/upload/chunk": {
       "post": {
         "operationId": "UploadController_chunkFileUpload",
         "summary": "文件切片上传",
@@ -261,7 +291,7 @@
         ]
       }
     },
-    "/common/upload/chunk/merge": {
+    "/api/common/upload/chunk/merge": {
       "post": {
         "operationId": "UploadController_chunkMergeFile",
         "summary": "合并切片",
@@ -291,7 +321,7 @@
         ]
       }
     },
-    "/common/upload/chunk/result": {
+    "/api/common/upload/chunk/result": {
       "get": {
         "operationId": "UploadController_getChunkUploadResult",
         "summary": "获取切片上传结果",
@@ -320,7 +350,7 @@
         ]
       }
     },
-    "/common/upload/cos/authorization": {
+    "/api/common/upload/cos/authorization": {
       "get": {
         "operationId": "UploadController_getAuthorization",
         "summary": "获取cos上传密钥",
@@ -350,7 +380,7 @@
         ]
       }
     },
-    "/system/config": {
+    "/api/system/config": {
       "post": {
         "operationId": "ConfigController_create",
         "summary": "参数设置-创建",
@@ -408,7 +438,7 @@
         ]
       }
     },
-    "/system/config/list": {
+    "/api/system/config/list": {
       "get": {
         "operationId": "ConfigController_findAll",
         "summary": "参数设置-列表",
@@ -477,7 +507,7 @@
         ]
       }
     },
-    "/system/config/{id}": {
+    "/api/system/config/{id}": {
       "get": {
         "operationId": "ConfigController_findOne",
         "summary": "参数设置-详情(id)",
@@ -533,7 +563,7 @@
         ]
       }
     },
-    "/system/config/configKey/{id}": {
+    "/api/system/config/configKey/{id}": {
       "get": {
         "operationId": "ConfigController_findOneByconfigKey",
         "summary": "参数设置-详情(configKey)【走缓存】",
@@ -562,7 +592,7 @@
         ]
       }
     },
-    "/system/config/refreshCache": {
+    "/api/system/config/refreshCache": {
       "delete": {
         "operationId": "ConfigController_refreshCache",
         "summary": "参数设置-刷新缓存",
@@ -582,7 +612,7 @@
         ]
       }
     },
-    "/system/config/export": {
+    "/api/system/config/export": {
       "post": {
         "operationId": "ConfigController_export",
         "summary": "导出参数管理为xlsx文件",
@@ -612,7 +642,7 @@
         ]
       }
     },
-    "/system/dept": {
+    "/api/system/dept": {
       "post": {
         "operationId": "DeptController_create",
         "summary": "部门管理-创建",
@@ -670,7 +700,7 @@
         ]
       }
     },
-    "/system/dept/list": {
+    "/api/system/dept/list": {
       "get": {
         "operationId": "DeptController_findAll",
         "summary": "部门管理-列表",
@@ -707,7 +737,7 @@
         ]
       }
     },
-    "/system/dept/{id}": {
+    "/api/system/dept/{id}": {
       "get": {
         "operationId": "DeptController_findOne",
         "summary": "部门管理-详情",
@@ -763,7 +793,7 @@
         ]
       }
     },
-    "/system/dept/list/exclude/{id}": {
+    "/api/system/dept/list/exclude/{id}": {
       "get": {
         "operationId": "DeptController_findListExclude",
         "summary": "部门管理-黑名单",
@@ -792,7 +822,7 @@
         ]
       }
     },
-    "/system/dict/type": {
+    "/api/system/dict/type": {
       "post": {
         "operationId": "DictController_createType",
         "summary": "字典类型-创建",
@@ -850,7 +880,7 @@
         ]
       }
     },
-    "/system/dict/type/refreshCache": {
+    "/api/system/dict/type/refreshCache": {
       "delete": {
         "operationId": "DictController_refreshCache",
         "summary": "字典数据-刷新缓存",
@@ -870,7 +900,7 @@
         ]
       }
     },
-    "/system/dict/type/{id}": {
+    "/api/system/dict/type/{id}": {
       "delete": {
         "operationId": "DictController_deleteType",
         "summary": "字典类型-删除",
@@ -926,7 +956,7 @@
         ]
       }
     },
-    "/system/dict/type/list": {
+    "/api/system/dict/type/list": {
       "get": {
         "operationId": "DictController_findAllType",
         "summary": "字典类型-列表",
@@ -985,7 +1015,7 @@
         ]
       }
     },
-    "/system/dict/type/optionselect": {
+    "/api/system/dict/type/optionselect": {
       "get": {
         "operationId": "DictController_findOptionselect",
         "summary": "全部字典类型-下拉数据",
@@ -1005,7 +1035,7 @@
         ]
       }
     },
-    "/system/dict/data": {
+    "/api/system/dict/data": {
       "post": {
         "operationId": "DictController_createDictData",
         "summary": "字典数据-创建",
@@ -1063,7 +1093,7 @@
         ]
       }
     },
-    "/system/dict/data/{id}": {
+    "/api/system/dict/data/{id}": {
       "delete": {
         "operationId": "DictController_deleteDictData",
         "summary": "字典数据-删除",
@@ -1119,7 +1149,7 @@
         ]
       }
     },
-    "/system/dict/data/list": {
+    "/api/system/dict/data/list": {
       "get": {
         "operationId": "DictController_findAllData",
         "summary": "字典数据-列表",
@@ -1178,7 +1208,7 @@
         ]
       }
     },
-    "/system/dict/data/type/{id}": {
+    "/api/system/dict/data/type/{id}": {
       "get": {
         "operationId": "DictController_findOneDataType",
         "summary": "字典数据-类型-详情【走缓存】",
@@ -1207,7 +1237,7 @@
         ]
       }
     },
-    "/system/dict/type/export": {
+    "/api/system/dict/type/export": {
       "post": {
         "operationId": "DictController_export",
         "summary": "导出字典组为xlsx文件",
@@ -1237,7 +1267,7 @@
         ]
       }
     },
-    "/system/dict/data/export": {
+    "/api/system/dict/data/export": {
       "post": {
         "operationId": "DictController_exportData",
         "summary": "导出字典内容为xlsx文件",
@@ -1267,7 +1297,7 @@
         ]
       }
     },
-    "/system/menu": {
+    "/api/system/menu": {
       "post": {
         "operationId": "MenuController_create",
         "summary": "菜单管理-创建",
@@ -1325,7 +1355,7 @@
         ]
       }
     },
-    "/system/menu/list": {
+    "/api/system/menu/list": {
       "get": {
         "operationId": "MenuController_findAll",
         "summary": "菜单管理-列表",
@@ -1362,7 +1392,7 @@
         ]
       }
     },
-    "/system/menu/treeselect": {
+    "/api/system/menu/treeselect": {
       "get": {
         "operationId": "MenuController_treeSelect",
         "summary": "菜单管理-树表",
@@ -1382,7 +1412,7 @@
         ]
       }
     },
-    "/system/menu/roleMenuTreeselect/{menuId}": {
+    "/api/system/menu/roleMenuTreeselect/{menuId}": {
       "get": {
         "operationId": "MenuController_roleMenuTreeselect",
         "summary": "菜单管理-角色-树表",
@@ -1411,7 +1441,7 @@
         ]
       }
     },
-    "/system/menu/{menuId}": {
+    "/api/system/menu/{menuId}": {
       "get": {
         "operationId": "MenuController_findOne",
         "summary": "菜单管理-详情",
@@ -1467,7 +1497,7 @@
         ]
       }
     },
-    "/system/notice": {
+    "/api/system/notice": {
       "post": {
         "operationId": "NoticeController_create",
         "summary": "通知公告-创建",
@@ -1525,7 +1555,7 @@
         ]
       }
     },
-    "/system/notice/list": {
+    "/api/system/notice/list": {
       "get": {
         "operationId": "NoticeController_findAll",
         "summary": "通知公告-列表",
@@ -1594,7 +1624,7 @@
         ]
       }
     },
-    "/system/notice/{id}": {
+    "/api/system/notice/{id}": {
       "get": {
         "operationId": "NoticeController_findOne",
         "summary": "通知公告-详情",
@@ -1650,7 +1680,7 @@
         ]
       }
     },
-    "/system/post": {
+    "/api/system/post": {
       "post": {
         "operationId": "PostController_create",
         "summary": "岗位管理-创建",
@@ -1708,7 +1738,7 @@
         ]
       }
     },
-    "/system/post/list": {
+    "/api/system/post/list": {
       "get": {
         "operationId": "PostController_findAll",
         "summary": "岗位管理-列表",
@@ -1777,7 +1807,7 @@
         ]
       }
     },
-    "/system/post/{id}": {
+    "/api/system/post/{id}": {
       "get": {
         "operationId": "PostController_findOne",
         "summary": "岗位管理-详情",
@@ -1806,7 +1836,7 @@
         ]
       }
     },
-    "/system/post/{ids}": {
+    "/api/system/post/{ids}": {
       "delete": {
         "operationId": "PostController_remove",
         "summary": "岗位管理-删除",
@@ -1835,7 +1865,7 @@
         ]
       }
     },
-    "/system/post/export": {
+    "/api/system/post/export": {
       "post": {
         "operationId": "PostController_export",
         "summary": "导出岗位管理xlsx文件",
@@ -1865,7 +1895,7 @@
         ]
       }
     },
-    "/system/role": {
+    "/api/system/role": {
       "post": {
         "operationId": "RoleController_create",
         "summary": "角色管理-创建",
@@ -1923,7 +1953,7 @@
         ]
       }
     },
-    "/system/role/list": {
+    "/api/system/role/list": {
       "get": {
         "operationId": "RoleController_findAll",
         "summary": "角色管理-列表",
@@ -1992,7 +2022,7 @@
         ]
       }
     },
-    "/system/role/deptTree/{id}": {
+    "/api/system/role/deptTree/{id}": {
       "get": {
         "operationId": "RoleController_deptTree",
         "summary": "角色管理-部门树",
@@ -2021,7 +2051,7 @@
         ]
       }
     },
-    "/system/role/{id}": {
+    "/api/system/role/{id}": {
       "get": {
         "operationId": "RoleController_findOne",
         "summary": "角色管理-详情",
@@ -2076,7 +2106,7 @@
         ]
       }
     },
-    "/system/role/dataScope": {
+    "/api/system/role/dataScope": {
       "put": {
         "operationId": "RoleController_dataScope",
         "summary": "角色管理-数据权限修改",
@@ -2106,7 +2136,7 @@
         ]
       }
     },
-    "/system/role/changeStatus": {
+    "/api/system/role/changeStatus": {
       "put": {
         "operationId": "RoleController_changeStatus",
         "summary": "角色管理-停用角色",
@@ -2136,7 +2166,7 @@
         ]
       }
     },
-    "/system/role/authUser/allocatedList": {
+    "/api/system/role/authUser/allocatedList": {
       "get": {
         "operationId": "RoleController_authUserAllocatedList",
         "summary": "角色管理-角色已分配用户列表",
@@ -2229,7 +2259,7 @@
         ]
       }
     },
-    "/system/role/authUser/unallocatedList": {
+    "/api/system/role/authUser/unallocatedList": {
       "get": {
         "operationId": "RoleController_authUserUnAllocatedList",
         "summary": "角色管理-角色未分配用户列表",
@@ -2322,7 +2352,7 @@
         ]
       }
     },
-    "/system/role/authUser/cancel": {
+    "/api/system/role/authUser/cancel": {
       "put": {
         "operationId": "RoleController_authUserCancel",
         "summary": "角色管理-解绑角色",
@@ -2352,7 +2382,7 @@
         ]
       }
     },
-    "/system/role/authUser/cancelAll": {
+    "/api/system/role/authUser/cancelAll": {
       "put": {
         "operationId": "RoleController_authUserCancelAll",
         "summary": "角色管理-批量解绑角色",
@@ -2382,7 +2412,7 @@
         ]
       }
     },
-    "/system/role/authUser/selectAll": {
+    "/api/system/role/authUser/selectAll": {
       "put": {
         "operationId": "RoleController_authUserSelectAll",
         "summary": "角色管理-批量绑定角色",
@@ -2412,7 +2442,7 @@
         ]
       }
     },
-    "/system/role/export": {
+    "/api/system/role/export": {
       "post": {
         "operationId": "RoleController_export",
         "summary": "导出角色管理xlsx文件",
@@ -2442,7 +2472,7 @@
         ]
       }
     },
-    "/tool/gen/list": {
+    "/api/tool/gen/list": {
       "get": {
         "operationId": "ToolController_findAll",
         "summary": "数据表列表",
@@ -2501,7 +2531,7 @@
         ]
       }
     },
-    "/tool/gen/db/list": {
+    "/api/tool/gen/db/list": {
       "get": {
         "operationId": "ToolController_genDbList",
         "summary": "查询数据库列表",
@@ -2560,7 +2590,7 @@
         ]
       }
     },
-    "/tool/gen/importTable": {
+    "/api/tool/gen/importTable": {
       "post": {
         "operationId": "ToolController_genImportTable",
         "summary": "导入表",
@@ -2590,7 +2620,7 @@
         ]
       }
     },
-    "/tool/gen/synchDb/{tableName}": {
+    "/api/tool/gen/synchDb/{tableName}": {
       "get": {
         "operationId": "ToolController_synchDb",
         "summary": "同步表",
@@ -2619,7 +2649,7 @@
         ]
       }
     },
-    "/tool/gen/{id}": {
+    "/api/tool/gen/{id}": {
       "get": {
         "operationId": "ToolController_gen",
         "summary": "查询表详细信息",
@@ -2675,7 +2705,7 @@
         ]
       }
     },
-    "/tool/gen": {
+    "/api/tool/gen": {
       "put": {
         "operationId": "ToolController_genUpdate",
         "summary": "修改代码生成信息",
@@ -2705,7 +2735,7 @@
         ]
       }
     },
-    "/tool/gen/batchGenCode/zip": {
+    "/api/tool/gen/batchGenCode/zip": {
       "get": {
         "operationId": "ToolController_batchGenCode",
         "summary": "生成代码",
@@ -2734,7 +2764,7 @@
         ]
       }
     },
-    "/tool/gen/preview/{id}": {
+    "/api/tool/gen/preview/{id}": {
       "get": {
         "operationId": "ToolController_preview",
         "summary": "查看代码",
@@ -2763,7 +2793,7 @@
         ]
       }
     },
-    "/system/user/profile": {
+    "/api/system/user/profile": {
       "get": {
         "operationId": "UserController_profile",
         "summary": "个人中心-用户信息",
@@ -2811,7 +2841,7 @@
         ]
       }
     },
-    "/system/user/profile/avatar": {
+    "/api/system/user/profile/avatar": {
       "post": {
         "operationId": "UserController_avatar",
         "summary": "个人中心-上传用户头像",
@@ -2831,7 +2861,7 @@
         ]
       }
     },
-    "/system/user/profile/updatePwd": {
+    "/api/system/user/profile/updatePwd": {
       "put": {
         "operationId": "UserController_updatePwd",
         "summary": "个人中心-修改密码",
@@ -2861,7 +2891,7 @@
         ]
       }
     },
-    "/system/user": {
+    "/api/system/user": {
       "post": {
         "operationId": "UserController_create",
         "summary": "用户-创建",
@@ -2937,7 +2967,7 @@
         ]
       }
     },
-    "/system/user/list": {
+    "/api/system/user/list": {
       "get": {
         "operationId": "UserController_findAll",
         "summary": "用户-列表",
@@ -3044,7 +3074,7 @@
         ]
       }
     },
-    "/system/user/deptTree": {
+    "/api/system/user/deptTree": {
       "get": {
         "operationId": "UserController_deptTree",
         "summary": "用户-部门树",
@@ -3064,7 +3094,7 @@
         ]
       }
     },
-    "/system/user/authRole/{id}": {
+    "/api/system/user/authRole/{id}": {
       "get": {
         "operationId": "UserController_authRole",
         "summary": "用户-分配角色-详情",
@@ -3093,7 +3123,7 @@
         ]
       }
     },
-    "/system/user/authRole": {
+    "/api/system/user/authRole": {
       "put": {
         "operationId": "UserController_updateAuthRole",
         "summary": "用户-角色信息-更新",
@@ -3113,7 +3143,7 @@
         ]
       }
     },
-    "/system/user/{userId}": {
+    "/api/system/user/{userId}": {
       "get": {
         "operationId": "UserController_findOne",
         "summary": "用户-详情",
@@ -3142,7 +3172,7 @@
         ]
       }
     },
-    "/system/user/changeStatus": {
+    "/api/system/user/changeStatus": {
       "put": {
         "operationId": "UserController_changeStatus",
         "summary": "用户-停用角色",
@@ -3172,7 +3202,7 @@
         ]
       }
     },
-    "/system/user/resetPwd": {
+    "/api/system/user/resetPwd": {
       "put": {
         "operationId": "UserController_resetPwd",
         "summary": "用户-重置密码",
@@ -3202,7 +3232,7 @@
         ]
       }
     },
-    "/system/user/{id}": {
+    "/api/system/user/{id}": {
       "delete": {
         "operationId": "UserController_remove",
         "summary": "用户-删除",
@@ -3231,7 +3261,7 @@
         ]
       }
     },
-    "/system/user/export": {
+    "/api/system/user/export": {
       "post": {
         "operationId": "UserController_export",
         "summary": "导出用户信息数据为xlsx",
@@ -3261,7 +3291,7 @@
         ]
       }
     },
-    "/monitor/job/list": {
+    "/api/monitor/job/list": {
       "get": {
         "operationId": "JobController_list",
         "summary": "获取定时任务列表",
@@ -3281,7 +3311,7 @@
         ]
       }
     },
-    "/monitor/job/{jobId}": {
+    "/api/monitor/job/{jobId}": {
       "get": {
         "operationId": "JobController_getInfo",
         "summary": "获取定时任务详细信息",
@@ -3310,7 +3340,7 @@
         ]
       }
     },
-    "/monitor/job": {
+    "/api/monitor/job": {
       "post": {
         "operationId": "JobController_add",
         "summary": "创建定时任务",
@@ -3358,7 +3388,7 @@
         ]
       }
     },
-    "/monitor/job/changeStatus": {
+    "/api/monitor/job/changeStatus": {
       "put": {
         "operationId": "JobController_changeStatus",
         "summary": "修改任务状态",
@@ -3378,7 +3408,7 @@
         ]
       }
     },
-    "/monitor/job/{jobIds}": {
+    "/api/monitor/job/{jobIds}": {
       "delete": {
         "operationId": "JobController_remove",
         "summary": "删除定时任务",
@@ -3407,7 +3437,7 @@
         ]
       }
     },
-    "/monitor/job/run": {
+    "/api/monitor/job/run": {
       "put": {
         "operationId": "JobController_run",
         "summary": "立即执行一次",
@@ -3427,7 +3457,7 @@
         ]
       }
     },
-    "/monitor/job/export": {
+    "/api/monitor/job/export": {
       "post": {
         "operationId": "JobController_export",
         "summary": "导出定时任务为xlsx文件",
@@ -3457,7 +3487,7 @@
         ]
       }
     },
-    "/monitor/jobLog/list": {
+    "/api/monitor/jobLog/list": {
       "get": {
         "operationId": "JobLogController_list",
         "summary": "获取定时任务日志列表",
@@ -3543,7 +3573,7 @@
         ]
       }
     },
-    "/monitor/jobLog/clean": {
+    "/api/monitor/jobLog/clean": {
       "delete": {
         "operationId": "JobLogController_clean",
         "summary": "清空定时任务日志",
@@ -3563,7 +3593,7 @@
         ]
       }
     },
-    "/monitor/jobLog/export": {
+    "/api/monitor/jobLog/export": {
       "post": {
         "operationId": "JobLogController_export",
         "summary": "导出调度日志为xlsx文件",
@@ -3593,7 +3623,7 @@
         ]
       }
     },
-    "/monitor/server": {
+    "/api/monitor/server": {
       "get": {
         "operationId": "ServerController_getInfo",
         "summary": "在线用户-列表",
@@ -3613,7 +3643,7 @@
         ]
       }
     },
-    "/monitor/cache": {
+    "/api/monitor/cache": {
       "get": {
         "operationId": "CacheController_getInfo",
         "summary": "缓存监控信息",
@@ -3633,7 +3663,7 @@
         ]
       }
     },
-    "/monitor/cache/getNames": {
+    "/api/monitor/cache/getNames": {
       "get": {
         "operationId": "CacheController_getNames",
         "summary": "缓存列表",
@@ -3653,7 +3683,7 @@
         ]
       }
     },
-    "/monitor/cache/getKeys/{id}": {
+    "/api/monitor/cache/getKeys/{id}": {
       "get": {
         "operationId": "CacheController_getKeys",
         "summary": "键名列表",
@@ -3682,7 +3712,7 @@
         ]
       }
     },
-    "/monitor/cache/getValue/{cacheName}/{cacheKey}": {
+    "/api/monitor/cache/getValue/{cacheName}/{cacheKey}": {
       "get": {
         "operationId": "CacheController_getValue",
         "summary": "缓存内容",
@@ -3702,7 +3732,7 @@
         ]
       }
     },
-    "/monitor/cache/clearCacheName/{cacheName}": {
+    "/api/monitor/cache/clearCacheName/{cacheName}": {
       "delete": {
         "operationId": "CacheController_clearCacheName",
         "summary": "清理缓存名称",
@@ -3731,7 +3761,7 @@
         ]
       }
     },
-    "/monitor/cache/clearCacheKey/{cacheKey}": {
+    "/api/monitor/cache/clearCacheKey/{cacheKey}": {
       "delete": {
         "operationId": "CacheController_clearCacheKey",
         "summary": "清理缓存键名",
@@ -3760,7 +3790,7 @@
         ]
       }
     },
-    "/monitor/cache/clearCacheAll": {
+    "/api/monitor/cache/clearCacheAll": {
       "delete": {
         "operationId": "CacheController_clearCacheAll",
         "summary": "清理全部",
@@ -3780,7 +3810,7 @@
         ]
       }
     },
-    "/monitor/logininfor/list": {
+    "/api/monitor/logininfor/list": {
       "get": {
         "operationId": "LoginlogController_findAll",
         "summary": "登录日志-列表",
@@ -3873,7 +3903,7 @@
         ]
       }
     },
-    "/monitor/logininfor/clean": {
+    "/api/monitor/logininfor/clean": {
       "delete": {
         "operationId": "LoginlogController_removeAll",
         "summary": "登录日志-清除全部日志",
@@ -3893,7 +3923,7 @@
         ]
       }
     },
-    "/monitor/logininfor/{id}": {
+    "/api/monitor/logininfor/{id}": {
       "delete": {
         "operationId": "LoginlogController_remove",
         "summary": "登录日志-删除日志",
@@ -3922,7 +3952,7 @@
         ]
       }
     },
-    "/monitor/logininfor/export": {
+    "/api/monitor/logininfor/export": {
       "post": {
         "operationId": "LoginlogController_export",
         "summary": "导出登录日志为xlsx文件",
@@ -3952,7 +3982,7 @@
         ]
       }
     },
-    "/monitor/online/list": {
+    "/api/monitor/online/list": {
       "get": {
         "operationId": "OnlineController_findAll",
         "summary": "在线用户-列表",
@@ -3982,7 +4012,7 @@
         ]
       }
     },
-    "/monitor/online/{token}": {
+    "/api/monitor/online/{token}": {
       "delete": {
         "operationId": "OnlineController_delete",
         "summary": "在线用户-强退",
@@ -4011,7 +4041,7 @@
         ]
       }
     },
-    "/monitor/operlog/clean": {
+    "/api/monitor/operlog/clean": {
       "delete": {
         "operationId": "OperlogController_removeAll",
         "summary": "操作日志-清除全部日志",
@@ -4031,7 +4061,7 @@
         ]
       }
     },
-    "/monitor/operlog/list": {
+    "/api/monitor/operlog/list": {
       "get": {
         "operationId": "OperlogController_findAll",
         "summary": "操作日志-列表",
@@ -4277,7 +4307,7 @@
         ]
       }
     },
-    "/monitor/operlog/{operId}": {
+    "/api/monitor/operlog/{operId}": {
       "get": {
         "operationId": "OperlogController_findOne",
         "summary": "操作日志记录-详情",
@@ -4351,7 +4381,7 @@
         ]
       }
     },
-    "/monitor/operlog/export": {
+    "/api/monitor/operlog/export": {
       "post": {
         "operationId": "OperlogController_exportData",
         "summary": "导出操作日志数据为xlsx",
@@ -4409,45 +4439,31 @@
       "LoginDto": {
         "type": "object",
         "properties": {
-          "code": {
-            "type": "string"
-          },
           "userName": {
             "type": "string"
           },
           "password": {
             "type": "string"
-          },
-          "uuid": {
-            "type": "string"
           }
         },
         "required": [
           "userName",
-          "password",
-          "uuid"
+          "password"
         ]
       },
       "RegisterDto": {
         "type": "object",
         "properties": {
-          "code": {
-            "type": "string"
-          },
           "userName": {
             "type": "string"
           },
           "password": {
             "type": "string"
-          },
-          "uuid": {
-            "type": "string"
           }
         },
         "required": [
           "userName",
-          "password",
-          "uuid"
+          "password"
         ]
       },
       "FileUploadDto": {

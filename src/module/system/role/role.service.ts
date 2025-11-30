@@ -130,16 +130,16 @@ export class RoleService {
       });
     }
 
-    const entity = this.sysRoleWithDeptEntityRep.createQueryBuilder('entity');
-    const values = updateRoleDto.deptIds.map((id) => {
-      return {
-        roleId: updateRoleDto.roleId,
-        deptId: id,
-      };
-    });
-    entity.insert().values(values).execute();
+    // const entity = this.sysRoleWithDeptEntityRep.createQueryBuilder('entity');
+    // const values = updateRoleDto.deptIds.map((id) => {
+    //   return {
+    //     roleId: updateRoleDto.roleId,
+    //     deptId: id,
+    //   };
+    // });
+    // entity.insert().values(values).execute();
 
-    delete (updateRoleDto as any).deptIds;
+    // delete (updateRoleDto as any).deptIds;
 
     const res = await this.sysRoleEntityRep.update({ roleId: updateRoleDto.roleId }, updateRoleDto);
     return ResultData.ok(res);

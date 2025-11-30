@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Body, Put, Param, Query, Res, Delete, Request, UploadedFile, UseInterceptors } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBody, ApiConsumes, ApiQuery, ApiBearerAuth } from '@nestjs/swagger';
+import { Controller, Get, Post, Body, Put, Param, Query, Res, Delete, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBody, ApiBearerAuth } from '@nestjs/swagger';
 import { UserService } from './user.service';
 import { Response } from 'express';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
@@ -24,7 +24,6 @@ export class UserController {
   @ApiOperation({
     summary: '个人中心-用户信息',
   })
-  @RequirePermission('system:user:query')
   @Get('/profile')
   profile(@User() user: UserDto) {
     return ResultData.ok(user.user);
@@ -78,7 +77,7 @@ export class UserController {
     summary: '用户-列表',
   })
   @RequirePermission('system:user:list')
-  @Get('list')
+  @Get('/list')
   findAll(@Query() query: ListUserDto, @User() user: UserDto) {
     return this.userService.findAll(query, user.user);
   }
@@ -87,7 +86,7 @@ export class UserController {
     summary: '用户-部门树',
   })
   @RequirePermission('system:dept:query')
-  @Get('deptTree')
+  @Get('/deptTree')
   deptTree() {
     return this.userService.deptTree();
   }
@@ -104,8 +103,8 @@ export class UserController {
   @ApiOperation({
     summary: '用户-分配角色-详情',
   })
-  @RequireRole('admin')
-  @Get('authRole/:id')
+  @RequireRole('superadmin')
+  @Get('/authRole/:id')
   authRole(@Param('id') id: string) {
     return this.userService.authRole(+id);
   }
@@ -113,9 +112,9 @@ export class UserController {
   @ApiOperation({
     summary: '用户-角色信息-更新',
   })
-  @RequireRole('admin')
-  @Put('authRole')
-  updateAuthRole(@Query() query) {
+  @RequireRole('superadmin')
+  @Put('/authRole')
+  updateAuthRole(@Body() query) {
     return this.userService.updateAuthRole(query);
   }
 
@@ -135,8 +134,8 @@ export class UserController {
     type: ChangeStatusDto,
     required: true,
   })
-  @RequireRole('admin')
-  @Put('changeStatus')
+  @RequireRole('superadmin')
+  @Put('/changeStatus')
   changeStatus(@Body() changeStatusDto: ChangeStatusDto) {
     return this.userService.changeStatus(changeStatusDto);
   }
@@ -165,8 +164,8 @@ export class UserController {
     type: ResetPwdDto,
     required: true,
   })
-  @RequireRole('admin')
-  @Put('resetPwd')
+  @RequireRole('superadmin')
+  @Put('/resetPwd')
   resetPwd(@Body() body: ResetPwdDto) {
     return this.userService.resetPwd(body);
   }
@@ -174,7 +173,7 @@ export class UserController {
   @ApiOperation({
     summary: '用户-删除',
   })
-  @RequireRole('admin')
+  @RequireRole('superadmin')
   @Delete(':id')
   remove(@Param('id') ids: string) {
     const menuIds = ids.split(',').map((id) => +id);

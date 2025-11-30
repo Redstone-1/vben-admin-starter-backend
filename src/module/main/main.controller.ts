@@ -12,7 +12,7 @@ import { ClientInfo, ClientInfoDto } from 'src/common/decorators/common.decorato
 import { NotRequireAuth, User, UserDto } from 'src/module/system/user/user.decorator';
 
 @ApiTags('根目录')
-@Controller('/')
+@Controller('/auth')
 @ApiBearerAuth('Authorization')
 export class MainController {
   constructor(
@@ -27,6 +27,7 @@ export class MainController {
     type: LoginDto,
     required: true,
   })
+  @NotRequireAuth()
   @Post('/login')
   @HttpCode(200)
   login(@Body() user: LoginDto, @ClientInfo() clientInfo: ClientInfoDto) {
@@ -48,6 +49,19 @@ export class MainController {
       await this.redisService.del(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`);
     }
     return this.mainService.logout(clientInfo);
+  }
+
+  @ApiOperation({
+    summary: '刷新 token',
+  })
+  @ApiBody({
+    type: LoginDto,
+    required: true,
+  })
+  @Post('/refresh')
+  @HttpCode(200)
+  async refreshToken(@Body() userId: number) {
+    return this.mainService.refreshToken(userId);
   }
 
   @ApiOperation({
@@ -77,6 +91,7 @@ export class MainController {
   @ApiOperation({
     summary: '获取验证图片',
   })
+  @NotRequireAuth()
   @Get('/captchaImage')
   async captchaImage() {
     //是否开启验证码

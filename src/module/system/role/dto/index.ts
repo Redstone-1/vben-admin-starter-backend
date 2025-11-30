@@ -29,10 +29,6 @@ export class CreateRoleDto {
   @IsArray()
   menuIds?: Array<number>;
 
-  @IsOptional()
-  @IsArray()
-  deptIds?: Array<number>;
-
   @ApiProperty({ required: true })
   @IsOptional()
   @IsNumber()

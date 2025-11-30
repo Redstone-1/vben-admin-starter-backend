@@ -1,0 +1,52 @@
+
+services:
+  # MySQL 服务（保留你的原有配置，优化注释和规范）
+  db:
+    image: mysql:latest  # 建议指定版本（如 mysql:8.0，避免自动更新导致兼容问题）
+    # command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: yehuozhili  # root 密码
+      MYSQL_DATABASE: nest-admin       # 自动创建的数据库
+      # 注意：你注释了 MYSQL_USER: root（之前的报错原因），若需普通用户可取消注释并修改用户名
+      # MYSQL_USER: nest_user          # 普通用户名（非 root）
+      # MYSQL_PASSWORD: nest_password  # 普通用户密码
+    ports:
+      - 13307:3306  # 宿主机端口:容器端口
+    volumes:
+      - mysql-data:/var/lib/mysql  # 持久化 MySQL 数据（避免容器删除后数据丢失）
+    networks:
+      - app-network  # 加入自定义网络，方便服务间通信
+
+  # Adminer 数据库管理工具（保留原有配置）
+  adminer:
+    image: adminer:latest
+    restart: always
+    ports:
+      - 18080:8080
+    networks:
+      - app-network  # 加入网络，可通过服务名（db）连接 MySQL
+
+  # Redis 服务（根据你的配置添加，对齐密码、端口、DB）
+  redis:
+    image: redis:latest
+    restart: always
+    environment:
+      - REDIS_PWD=yehuozhili_redis123!  # 直接写你想要的密码，随便组合
+    command: sh -c "redis-server --requirepass $$REDIS_PWD --bind 0.0.0.0"
+    ports:
+      - 6379:6379
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network  # 加入网络，其他服务可通过服务名（redis）访问
+
+# 数据卷：持久化 MySQL 和 Redis 数据（容器删除后数据不丢失）
+volumes:
+  mysql-data:
+  redis-data:
+
+# 自定义网络：隔离服务，服务间可通过服务名（如 db、redis）通信，无需用 localhost
+networks:
+  app-network:
+    driver: bridge

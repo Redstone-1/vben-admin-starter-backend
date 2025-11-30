@@ -17,7 +17,7 @@ export class MainService {
   ) {}
 
   /**
-   * 登陆
+   * 登录
    * @param user
    * @returns
    */
@@ -38,7 +38,7 @@ export class MainService {
     return loginRes;
   }
   /**
-   * 退出登陆
+   * 退出登录
    * @param clientInfo
    */
   async logout(clientInfo: ClientInfoDto) {
@@ -54,6 +54,18 @@ export class MainService {
     this.loginlogService.create(loginLog);
     return ResultData.ok();
   }
+
+  /**
+   * 退出登录
+   * @param clientInfo
+   */
+  async refreshToken(userId: number) {
+    try {
+      const accessToken = await this.userService.refreshToken(userId);
+      return ResultData.ok(accessToken);
+    } catch (error) {}
+    return ResultData.ok();
+  }
   /**
    * 注册
    * @param user
@@ -62,11 +74,6 @@ export class MainService {
   async register(user: RegisterDto) {
     return await this.userService.register(user);
   }
-
-  /**
-   * 登陆记录
-   */
-  loginRecord() {}
 
   /**
    * 获取路由菜单

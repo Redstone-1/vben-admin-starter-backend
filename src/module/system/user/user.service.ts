@@ -62,14 +62,14 @@ export class UserService {
     }
 
     const res = await this.userRepo.save({ ...createUserDto, userType: SYS_USER_TYPE.CUSTOM });
-    const postEntity = this.sysUserWithPostEntityRep.createQueryBuilder('postEntity');
-    const postValues = createUserDto.postIds.map((id) => {
-      return {
-        userId: res.userId,
-        postId: id,
-      };
-    });
-    postEntity.insert().values(postValues).execute();
+    // const postEntity = this.sysUserWithPostEntityRep.createQueryBuilder('postEntity');
+    // const postValues = createUserDto.postIds.map((id) => {
+    //   return {
+    //     userId: res.userId,
+    //     postId: id,
+    //   };
+    // });
+    // postEntity.insert().values(postValues).execute();
 
     const roleEntity = this.sysUserWithRoleEntityRep.createQueryBuilder('roleEntity');
     const roleValues = createUserDto.roleIds.map((id) => {
@@ -104,11 +104,11 @@ export class UserService {
           dataScopeAll = true;
           break;
         } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_CUSTOM) {
-          const roleWithDeptIds = await this.roleService.findRoleWithDeptIds(role.roleId);
-          deptIds.push(...roleWithDeptIds);
+          // const roleWithDeptIds = await this.roleService.findRoleWithDeptIds(role.roleId);
+          // deptIds.push(...roleWithDeptIds);
         } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT || role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD) {
-          const dataScopeWidthDeptIds = await this.deptService.findDeptIdsByDataScope(user.deptId, role.dataScope);
-          deptIds.push(...dataScopeWidthDeptIds);
+          // const dataScopeWidthDeptIds = await this.deptService.findDeptIdsByDataScope(user.deptId, role.dataScope);
+          // deptIds.push(...dataScopeWidthDeptIds);
         } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_SELF) {
           dataScopeSelf = true;
         }
@@ -123,32 +123,34 @@ export class UserService {
       }
     }
 
-    if (query.deptId) {
-      const deptIds = await this.deptService.findDeptIdsByDataScope(+query.deptId, DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD);
-      entity.andWhere('user.deptId IN (:...deptIds)', { deptIds: deptIds });
-    }
+    // if (query.deptId) {
+    //   const deptIds = await this.deptService.findDeptIdsByDataScope(+query.deptId, DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD);
+    //   entity.andWhere('user.deptId IN (:...deptIds)', { deptIds: deptIds });
+    // }
 
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
     }
 
-    if (query.phonenumber) {
-      entity.andWhere(`user.phonenumber LIKE "%${query.phonenumber}%"`);
-    }
+    // if (query.phonenumber) {
+    //   entity.andWhere(`user.phonenumber LIKE "%${query.phonenumber}%"`);
+    // }
 
     if (query.status) {
       entity.andWhere('user.status = :status', { status: query.status });
     }
 
-    if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('user.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
-    }
+    // if (query.params?.beginTime && query.params?.endTime) {
+    //   entity.andWhere('user.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+    // }
 
     if (query.pageSize && query.pageNum) {
       entity.skip(query.pageSize * (query.pageNum - 1)).take(query.pageSize);
     }
     //联查部门详情
-    entity.leftJoinAndMapOne('user.dept', SysDeptEntity, 'dept', 'dept.deptId = user.deptId');
+    // entity.leftJoinAndMapOne('user.dept', SysDeptEntity, 'dept', 'dept.deptId = user.deptId');
+
+    entity.leftJoinAndMapOne('user.roles', SysUserWithRoleEntity, 'roleEntity', 'roleEntity.userId = user.userId');
 
     const [list, total] = await entity.getManyAndCount();
 
@@ -310,9 +312,8 @@ export class UserService {
   }
 
   /**
-   * 登陆
+   * 登录
    */
-  @Captcha('user')
   async login(user: LoginDto, clientInfo: ClientInfoDto) {
     const data = await this.userRepo.findOne({
       where: {
@@ -352,17 +353,6 @@ export class UserService {
     const uuid = GenerateUUID();
     const token = this.createToken({ uuid: uuid, userId: userData.userId });
     const permissions = await this.getUserPermissions(userData.userId);
-    const deptData = await this.sysDeptEntityRep.findOne({
-      where: {
-        deptId: userData.deptId,
-      },
-      select: ['deptName'],
-    });
-
-    /**
-     * 设置公司名称
-     */
-    userData['deptName'] = deptData.deptName || '';
     const roles = userData.roles.map((item) => item.roleKey);
 
     const userInfo = {
@@ -373,21 +363,43 @@ export class UserService {
       os: clientInfo.os,
       permissions: permissions,
       roles: roles,
-      token: uuid,
+      token,
       user: userData,
       userId: userData.userId,
       userName: userData.userName,
-      deptId: userData.deptId,
     };
 
     await this.updateRedisToken(uuid, userInfo);
 
     return ResultData.ok(
       {
-        token,
+        accessToken: token,
+        userInfo: {
+          permissions: permissions,
+          roles: roles,
+          token,
+          user: userData,
+          userId: userData.userId,
+          userName: userData.userName,
+          realName: userData.userName,
+          homePath: '',
+          desc: '',
+          avatar: userData.avatar,
+        },
       },
       '登录成功',
     );
+  }
+
+  /**
+   * 刷新 token
+   * @param userId
+   */
+  async refreshToken(userId: number) {
+    const uuid = GenerateUUID();
+    const token = this.createToken({ uuid: uuid, userId: userId });
+
+    return token;
   }
 
   /**
@@ -643,11 +655,7 @@ export class UserService {
    * @returns
    */
   async updateAuthRole(query) {
-    let roleIds = query.roleIds.split(',');
-
-    //TODO：过滤掉设置超级管理员角色
-    roleIds = roleIds.filter((v) => v != 1);
-
+    const roleIds = query.roleIds;
     if (roleIds?.length > 0) {
       //用户已有角色,先删除所有关联角色
       const hasRoletId = await this.sysUserWithRoleEntityRep.findOne({

@@ -1,4 +1,4 @@
-import { IsString, IsJSON, IsEnum, IsPhoneNumber, Min, IsOptional, IsBoolean, IsNumber, MinLength, MaxLength } from 'class-validator';
+import { IsString, MinLength, MaxLength } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export enum StatusEnum {
@@ -7,13 +7,6 @@ export enum StatusEnum {
 }
 
 export class LoginDto {
-  @ApiProperty({
-    required: false,
-  })
-  @IsOptional()
-  @IsString()
-  code?: string;
-
   @ApiProperty({
     required: true,
   })
@@ -29,13 +22,6 @@ export class LoginDto {
   @MinLength(5)
   @MaxLength(20)
   password: string;
-
-  @ApiProperty({
-    required: true,
-  })
-  @IsOptional()
-  @IsString()
-  uuid?: string;
 }
 
 export class RegisterDto extends LoginDto {}

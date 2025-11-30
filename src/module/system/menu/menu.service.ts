@@ -116,16 +116,15 @@ export class MenuService {
 
   /**
    * 根据用户ID查询菜单
-   *
    * @param userId 用户ID
    * @return 菜单列表
    */
   async getMenuListByUserId(userId: number) {
-    let menuWidthRoleList = [];
+    let menuWithRoleList = [];
     const roleIds = await this.userService.getRoleIds([userId]);
     if (roleIds.includes(1)) {
       // 超管roleId=1，所有菜单权限
-      menuWidthRoleList = await this.sysMenuEntityRep.find({
+      menuWithRoleList = await this.sysMenuEntityRep.find({
         where: {
           delFlag: '0',
           status: '0',
@@ -134,13 +133,13 @@ export class MenuService {
       });
     } else {
       // 查询角色绑定的菜单
-      menuWidthRoleList = await this.sysRoleWithMenuEntityRep.find({
+      menuWithRoleList = await this.sysRoleWithMenuEntityRep.find({
         where: { roleId: In(roleIds) },
         select: ['menuId'],
       });
     }
     // 菜单Id去重
-    const menuIds = Uniq(menuWidthRoleList.map((item) => item.menuId));
+    const menuIds = Uniq(menuWithRoleList.map((item) => item.menuId));
     // 菜单列表
     const menuList = await this.sysMenuEntityRep.find({
       where: {
